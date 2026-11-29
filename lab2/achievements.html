@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Карта досягнень — Task tracker</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/bonus.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+
+  <header class="site-header">
+    <div class="wrapper clearfix">
+      <p class="brand"><a href="index.html"><img src="img/logo.svg" alt="" width="44" height="44">Task tracker</a></p>
+      <nav class="main-nav" aria-label="Основна навігація">
+        <ul>
+        <li><a href="index.html">Вхід</a></li>
+        <li><a href="calendar.html">Календар</a></li>
+        <li><a href="pomodoro.html">Pomodoro</a></li>
+        <li><a href="achievements.html" aria-current="page">Карта досягнень</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrapper">
+      <h2>Карта досягнень</h2>
+      <p>Виконуй завдання, щоб рухатись стежкою до скарбу. Натисни на зупинку, щоб прочитати про неї.</p>
+
+      <figure>
+        <div class="map-scroll">
+          <img src="img/achievements-map.svg" width="800" height="500" usemap="#trail"
+               alt="Карта зі стежкою з чотирьох зупинок і скарбом наприкінці">
+        </div>
+        <map name="trail">
+          <area shape="circle" coords="100,420,34" href="#m1" alt="Зупинка 1: перше завдання" title="Перше завдання">
+          <area shape="circle" coords="250,330,34" href="#m2" alt="Зупинка 2: 10 завдань" title="10 завдань">
+          <area shape="circle" coords="400,380,34" href="#m3" alt="Зупинка 3: ідеальний день" title="Ідеальний день">
+          <area shape="circle" coords="560,260,34" href="#m4" alt="Зупинка 4: 7 днів поспіль" title="7 днів поспіль">
+          <area shape="rect" coords="660,110,740,190" href="#m5" alt="Скарб: 100 завдань" title="Скарб">
+        </map>
+        <figcaption class="muted">Карта досягнень Task tracker</figcaption>
+      </figure>
+
+      <section aria-labelledby="stats-title">
+        <h2 id="stats-title">Моя статистика</h2>
+        <div class="stats">
+          <div class="stat"><strong>12</strong>завдань виконано</div>
+          <div class="stat"><strong>3</strong>ідеальних дні</div>
+          <div class="stat"><strong>2</strong>дні поспіль</div>
+        </div>
+      </section>
+
+      <section aria-labelledby="goals-title">
+        <h2 id="goals-title">Зупинки на стежці</h2>
+        <ol class="steps">
+          <li id="m1"><strong>Перше завдання</strong> — виконай будь-яке одне.</li>
+          <li id="m2"><strong>10 завдань</strong> — набери десять виконаних.</li>
+          <li id="m3"><strong>Ідеальний день</strong> — виконай усі завдання за день.</li>
+          <li id="m4"><strong>7 днів поспіль</strong> — тиждень без пропусків.</li>
+          <li id="m5"><strong>Скарб</strong> — 100 виконаних завдань.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="badges-title">
+        <h2 id="badges-title">Мої значки</h2>
+        <ul class="badges">
+          <li><img src="img/star.svg" alt="">Зірка</li>
+          <li><img src="img/heart-full.svg" alt="">Серце</li>
+          <li><img src="img/check-full.svg" alt="">Галочка</li>
+          <li class="locked"><img src="img/star.svg" alt="">Скоро</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrapper">
+      <p>Task tracker — навчальний проєкт. Лабораторна робота №2.</p>
+    </div>
+  </footer>
+  <a class="float-fixed" href="#top" aria-label="Повернутись нагору">↑ Нагору</a>
+</body>
+</html>

@@ -1,0 +1,147 @@
+/* =====================================================================
+   Task tracker — Лабораторна робота №2
+   Розкладка й вирівнювання виконані ТІЛЬКИ засобами box model:
+   width / margin / padding / border / float / display:inline-block.
+   (flexbox і grid винесені в окремий bonus.css для бонусних балів)
+   ===================================================================== */
+
+/* ---------- 1. База ---------- */
+* { box-sizing: border-box; }                                  /* універсальний селектор */
+body {
+  margin: 0;
+  font-family: "Nunito", "Trebuchet MS", Verdana, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #1b1536;
+  background: #fdf8f8;
+}
+img { max-width: 100%; height: auto; }
+a { color: #2a10b8; }
+h1, h2, h3 { margin: 0 0 .6rem; color: #2a10b8; line-height: 1.2; }
+p, ul, ol, dl { margin: 0 0 1rem; }
+
+/* Селектор ІДЕНТИФІКАТОРА */
+#main { padding: 1.5rem 0 3rem; min-height: 60vh; }
+
+/* Обгортка: центрування блоку через margin auto */
+.wrapper { width: 94%; max-width: 1100px; margin: 0 auto; }
+.clearfix::after { content: ""; display: block; clear: both; } /* ПСЕВДОЕЛЕМЕНТ */
+
+/* Посилання "перейти до змісту" (доступність) */
+.skip-link { position: absolute; left: -9999px; top: 0; background: #2a10b8; color: #fff; padding: .5rem 1rem; z-index: 20; }
+.skip-link:focus { left: 0; }
+
+/* ---------- 2. Шапка й навігація ---------- */
+.site-header { background: #fff; padding: .6rem 0; border-bottom: 3px solid #ffe0e0; }
+.brand { float: left; margin: 0; font-size: 1.6rem; }
+.brand a { text-decoration: none; color: #2a10b8; }
+.brand img { width: 44px; height: 44px; margin-right: .6rem; vertical-align: middle; }
+.main-nav { float: right; }
+.main-nav ul { margin: 0; padding: 0; list-style: none; }
+.main-nav > ul > li { display: inline-block; margin-left: .3rem; }  /* КОМБІНАТОР дочірнього елемента (>) */
+.main-nav a { display: block; padding: .6rem 1rem; border-radius: 12px; color: #1b1536; font-weight: 700; text-decoration: none; }
+.main-nav a:hover,                                                   /* ПСЕВДОКЛАС */
+.main-nav a:focus-visible,
+.main-nav a[aria-current="page"] { background: #ffe0e0; color: #2a10b8; } /* СЕЛЕКТОР ЗА АТРИБУТОМ */
+
+/* ---------- 3. Типографіка ---------- */
+h2::before { content: "★ "; color: #f5b301; }                        /* ПСЕВДОЕЛЕМЕНТ */
+h2 + p { margin-top: 0; }                                            /* КОМБІНАТОР сусіда (+) */
+p.lead::first-letter { font-size: 1.7em; font-weight: 900; color: #2a10b8; }
+a[href^="http"]::after { content: " ↗"; }                            /* зовнішні посилання */
+.muted { color: #6b6785; }
+
+/* ---------- 4. Картки й кнопки ---------- */
+.card { background: #fff; border-radius: 16px; padding: 1.5rem 2rem; margin-bottom: 1.5rem; box-shadow: 0 8px 30px rgba(0, 0, 0, .08); }
+.btn {
+  display: inline-block; min-height: 44px; padding: .65rem 1.6rem; margin: .3rem .3rem 0 0;
+  background: #2a10b8; color: #fff; border: 0; border-radius: 12px;
+  font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: #1d0b85; animation: wiggle .4s; }
+.btn-ghost { background: transparent; color: #2a10b8; border: 2px solid #2a10b8; }
+.btn-ghost:hover { background: #ffe0e0; }
+:focus-visible { outline: 3px solid #2a10b8; outline-offset: 2px; }
+
+/* ---------- 5. Форми ---------- */
+fieldset { margin: 0 0 1rem; padding: 1rem 1.2rem; border: 2px solid #ffe0e0; border-radius: 14px; }
+legend { padding: 0 .5rem; font-weight: 900; color: #2a10b8; }
+label { display: block; margin-bottom: 1rem; font-weight: 700; }
+input[type="text"], input[type="email"], input[type="password"],
+input[type="date"], input[type="number"], select, textarea {
+  display: block; width: 100%; margin-top: .3rem; padding: .7rem 1rem;
+  background: #bfdbfe; border: 2px solid transparent; border-radius: 12px; font: inherit;
+}
+input:focus, select:focus, textarea:focus { border-color: #2a10b8; outline: none; }
+input[type="checkbox"], input[type="range"] { display: inline-block; width: auto; margin-right: .5rem; vertical-align: middle; }
+input[type="checkbox"] { width: 24px; height: 24px; }
+input[type="range"] { width: 100%; margin: .5rem 0 0; }
+textarea { min-height: 90px; resize: vertical; }
+
+/* ---------- 6. Двоколонкова розкладка (float) ---------- */
+.content { float: left; width: 71%; }
+.sidebar { float: right; width: 26%; }
+
+/* ---------- 7. ПЛАВАЮЧІ елементи з різним позиціонуванням ---------- */
+.float-left  { float: left;  width: 190px; margin: 0 1.5rem 1rem 0; }          /* 1) float: left */
+.float-right { float: right; width: 250px; margin: 0 0 1rem 1.5rem;            /* 2) float: right */
+               padding: 1rem; background: #fff7d6; border-radius: 14px; }
+.float-fixed { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 10;    /* 3) position: fixed */
+               padding: .7rem 1.1rem; background: #2a10b8; color: #fff; border-radius: 999px; text-decoration: none; font-weight: 700; }
+.hero { position: relative; padding-right: 5rem; }
+.float-abs   { position: absolute; top: 0; right: 1rem; width: 64px; }         /* 4) position: absolute */
+
+/* ---------- 8. Таблиця календаря ---------- */
+.calendar { width: 100%; margin: 1rem 0 1.5rem; table-layout: fixed; border-collapse: collapse; background: #fff; }
+.calendar caption { padding: .5rem 0; font-size: 1.7rem; font-weight: 900; color: #2a10b8; text-align: left; }
+.calendar th { padding: .4rem; font-size: .9rem; text-align: left; }
+.calendar td { height: 96px; padding: .3rem; border: 2px solid #1b1536; vertical-align: top; overflow: hidden; }
+.calendar td:hover { background: #ffe0e0; }
+.calendar td.today { background: #eeeeff; }
+.calendar td.other-month { background: #f4eeee; color: #999; }
+.calendar tbody tr:nth-child(odd) td.other-month { background: #efe6e6; }
+.day { display: block; text-align: right; font-weight: 900; font-size: .95rem; }
+.cal-icon { display: block; width: 36px; height: 36px; margin: 0 auto; }
+
+/* ---------- 9. Списки ---------- */
+.task-list { margin: 0 0 1rem; padding: 0; list-style: none; }
+.task-list li { margin-bottom: .6rem; padding: .7rem 1rem; background: #fff; border-radius: 14px; box-shadow: 0 2px 10px rgba(0, 0, 0, .05); }
+.task-list li::before { content: "☐ "; }
+.task-list li.done { color: #6b6785; text-decoration: line-through; }
+.task-list li.done::before { content: "☑ "; color: #14c26b; }
+.steps { overflow: hidden; }                 /* список не підлазить під float */
+.steps li { margin-bottom: .4rem; }
+.legend dt { float: left; clear: left; width: 40px; }
+.legend dt img { display: block; width: 32px; height: 32px; }
+.legend dd { margin: 0 0 .7rem 52px; min-height: 32px; }
+
+/* ---------- 10. Pomodoro ---------- */
+.ring { display: block; width: 260px; max-width: 100%; margin: 0 auto 1rem; }
+.timer-buttons { text-align: center; }
+.output-row { margin-bottom: 1rem; }
+
+/* ---------- 11. Вхід ---------- */
+.login-card { width: 100%; max-width: 440px; margin: 2rem auto; }
+.login-card h2 { text-align: center; }
+.login-card .btn { margin-bottom: 1rem; }
+.mascot { display: block; animation: bounce 2s ease-in-out infinite; }   /* CSS-анімація */
+
+/* ---------- 12. Підвал ---------- */
+.site-footer { padding: 1.2rem 0; background: #ffe0e0; font-size: .9rem; }
+
+/* ---------- 13. Анімації ---------- */
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-2deg); } 75% { transform: rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .mascot, .btn:hover { animation: none; } }
+
+/* ---------- 14. Адаптивність (медіа-запити) ---------- */
+@media (max-width: 800px) {
+  .brand, .main-nav, .content, .sidebar { float: none; width: 100%; }
+  .main-nav > ul > li { margin: .3rem .3rem 0 0; }
+  .float-left, .float-right { float: none; display: block; width: 100%; max-width: 260px; margin: 0 auto 1rem; }
+  .calendar td { height: 64px; padding: .15rem; }
+  .cal-icon { width: 26px; height: 26px; }
+  .card { padding: 1.2rem; }
+  .hero { padding-right: 0; }
+  .float-abs { display: none; }
+}

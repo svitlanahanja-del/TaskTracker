@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вхід — Task tracker</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+
+  <header class="site-header">
+    <div class="wrapper clearfix">
+      <p class="brand"><a href="index.html"><img src="img/logo.svg" alt="" width="44" height="44">Task tracker</a></p>
+      <nav class="main-nav" aria-label="Основна навігація">
+        <ul>
+        <li><a href="index.html" aria-current="page">Вхід</a></li>
+        <li><a href="calendar.html">Календар</a></li>
+        <li><a href="pomodoro.html">Pomodoro</a></li>
+        <li><a href="achievements.html">Карта досягнень</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrapper">
+      <section class="hero clearfix" aria-labelledby="hero-title">
+        <img class="float-abs" src="img/bulb.svg" alt="" width="64" height="70">
+        <img class="float-left mascot" src="img/mascot.svg" alt="Усміхнена зірочка-помічник" width="190" height="190">
+        <h2 id="hero-title">Привіт! Це твій помічник у справах</h2>
+        <p class="lead">Плануй завдання на день, виконуй їх по одному і дивись, як іконка дня поступово зафарбовується. Чим більше завдань — тим цікавіша іконка!</p>
+        <h3>Як це працює</h3>
+        <ol class="steps">
+          <li>Додай завдання на день у календарі.</li>
+          <li>Виконуй їх і став позначки.</li>
+          <li>Отримуй нагороди на карті досягнень.</li>
+        </ol>
+      </section>
+
+      <section class="card login-card" aria-labelledby="login-title">
+        <h2 id="login-title">Вхід</h2>
+        <form action="calendar.html" method="get">
+          <label for="email">Email
+            <input type="email" id="email" name="email" placeholder="name@example.com" required>
+          </label>
+          <label for="password">Пароль
+            <input type="password" id="password" name="password" minlength="6" required>
+          </label>
+          <label for="remember"><input type="checkbox" id="remember" name="remember">Запам’ятати мене</label>
+          <button class="btn" type="submit">Увійти</button>
+        </form>
+        <p class="muted">Ще немає акаунта? <a href="calendar.html">Зареєструватися</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrapper">
+      <p>Task tracker — навчальний проєкт. Лабораторна робота №2.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"><title>Зірочка-помічник</title>
+<polygon points="100,17 125,71 183,77 139,116 153,174 100,144 46,174 60,116 17,77 74,71" fill="#ffd23f" stroke="#f5a300" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="82" cy="100" r="6" fill="#1b1536"/><circle cx="118" cy="100" r="6" fill="#1b1536"/>
+<circle cx="70" cy="115" r="8" fill="#ff8fa3" opacity=".6"/><circle cx="130" cy="115" r="8" fill="#ff8fa3" opacity=".6"/>
+<path d="M85 118 Q100 134 115 118" stroke="#1b1536" stroke-width="4" fill="none" stroke-linecap="round"/></svg>

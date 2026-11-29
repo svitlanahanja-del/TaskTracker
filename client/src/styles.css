@@ -1,0 +1,121 @@
+:root {
+  --indigo: #2a10b8;
+  --indigo-dark: #1d0b85;
+  --bg: #fdf8f8;
+  --pink: #ffe0e0;
+  --blue-field: #bfdbfe;
+  --green: #14c26b;
+  --ink: #1b1536;
+  --muted: #6b6785;
+  --danger: #c0262d;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Nunito', system-ui, sans-serif; background: var(--bg); color: var(--ink); font-size: 18px; }
+h1, h2 { margin: 0; }
+h2 { color: var(--indigo); font-size: 2rem; font-weight: 900; }
+.muted { color: var(--muted); }
+.center { text-align: center; padding: 3rem; }
+.error { color: var(--danger); font-weight: 700; margin: .5rem 0; }
+:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+
+/* кнопки й посилання */
+.btn { display: inline-block; background: var(--indigo); color: #fff; border: 0; border-radius: 12px; padding: .7rem 1.4rem; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; min-height: 44px; }
+.btn:hover { background: var(--indigo-dark); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-small { padding: .35rem .9rem; min-height: 36px; font-size: .9rem; }
+.btn-ghost { background: transparent; color: var(--indigo); border: 2px solid var(--indigo); }
+.btn-ghost:hover { background: var(--pink); }
+.link { background: none; border: 0; color: var(--indigo); font: inherit; text-decoration: underline; cursor: pointer; }
+.icon-btn { background: none; border: 0; font-size: 1.3rem; cursor: pointer; min-width: 44px; min-height: 44px; }
+
+/* каркас сторінки */
+.layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+.sidebar { background: var(--pink); padding: 1.5rem 1rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.sidebar nav { display: flex; flex-direction: column; gap: .4rem; }
+.sidebar nav a { padding: .8rem 1rem; border-radius: 12px; color: var(--ink); text-decoration: none; font-weight: 700; }
+.sidebar nav a:hover { background: rgba(255,255,255,.6); }
+.sidebar nav a.active { background: #fff; color: var(--indigo); }
+.sidebar-foot { margin-top: auto; display: flex; flex-direction: column; gap: .5rem; font-size: .85rem; word-break: break-all; }
+.logo { color: var(--indigo); font-weight: 900; font-size: 1.6rem; text-shadow: 2px 2px 6px rgba(42,16,184,.25); }
+.logo { display: flex; align-items: center; gap: .6rem; }
+.content { padding: 1.5rem 2rem; }
+.page-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+
+/* логін */
+.login-page { min-height: 100vh; display: grid; place-items: center; padding: 1rem; position: relative; }
+.logo-corner { position: absolute; top: 1rem; left: 1.5rem; }
+.card { background: #fff; border-radius: var(--radius); box-shadow: 0 8px 30px rgba(0,0,0,.08); }
+.login-card { width: min(440px, 100%); padding: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+.login-card h2 { text-align: center; }
+label { display: flex; flex-direction: column; gap: .3rem; font-weight: 700; }
+input[type=text], input[type=email], input[type=password], input[type=number] {
+  background: var(--blue-field); border: 2px solid transparent; border-radius: 12px; padding: .7rem 1rem; font: inherit;
+}
+input:focus { border-color: var(--indigo); outline: none; }
+
+/* календар */
+.cal-wrap { display: flex; align-items: center; gap: .5rem; }
+.arrow { background: none; border: 0; font-size: 3rem; line-height: 1; color: var(--indigo); cursor: pointer; padding: 0 .5rem; }
+.cal-wrap .calendar { flex: 1; min-width: 0; width: 100%; table-layout: fixed; border-collapse: collapse; background: #fff; }
+.calendar th { padding: .4rem; text-align: left; font-size: .9rem; }
+.calendar td { border: 2px solid var(--ink); height: 96px; padding: 0; vertical-align: top; overflow: hidden; width: calc(100% / 7);}
+.calendar td.empty { background: #f4eeee; border-color: #ddd; }
+.calendar td.today { background: #eef; }
+.calendar td a { display: flex; flex-direction: column; align-items: center; height: 100%; padding: .3rem; color: inherit; text-decoration: none; overflow: hidden; }
+.calendar td a:hover { background: var(--pink); }
+.day-num { align-self: flex-end; font-weight: 900; font-size: .95rem; }
+
+/* іконка дня */
+.pi { position: relative; display: inline-block; line-height: 1; }
+.pi-base { display: block; filter: grayscale(1) opacity(.28); }
+.pi-fill { position: absolute; inset: 0; transition: clip-path .5s ease; }
+.pi-num { position: absolute; inset: 0; display: grid; place-items: center; font-size: .4em; color: var(--ink); }
+
+/* день */
+.day-hero { display: flex; flex-direction: column; align-items: center; gap: .3rem; margin: 1rem 0 1.5rem; min-height: 140px; justify-content: center; }
+.add-form { display: flex; gap: .6rem; margin-bottom: 1rem; }
+.add-form input { flex: 1; }
+.task-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .6rem; }
+.task-list li { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 14px; padding: .4rem .8rem; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+.task-list label { flex-direction: row; align-items: center; gap: .8rem; flex: 1; cursor: pointer; min-height: 44px; }
+.task-list input[type=checkbox] { width: 26px; height: 26px; accent-color: var(--green); }
+.task-list li.done span { text-decoration: line-through; color: var(--muted); }
+
+/* погода */
+.weather { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.weather-days { list-style: none; margin: 0; padding: 0; display: flex; gap: .6rem; }
+.weather-days li { display: flex; flex-direction: column; align-items: center; background: #fff; border-radius: 12px; padding: .4rem .8rem; font-size: .85rem; }
+.weather-ico { font-size: 1.6rem; }
+
+/* pomodoro */
+.pomodoro { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.ring { --p: 0%; width: 280px; height: 280px; border-radius: 50%; background: conic-gradient(var(--indigo) var(--p), var(--pink) 0); display: grid; place-items: center; }
+.ring-inner { width: 230px; height: 230px; border-radius: 50%; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.phase { color: var(--muted); font-weight: 700; }
+.time { font-size: 3.5rem; font-weight: 900; color: var(--indigo); font-variant-numeric: tabular-nums; }
+.row { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; justify-content: center; }
+.row input { width: 110px; }
+
+/* карта досягнень */
+.path { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1rem; max-width: 420px; }
+.path li { background: #fff7d6; border-radius: 14px; padding: 1rem; font-weight: 700; }
+.path li.locked { opacity: .55; }
+.stop { margin-right: .5rem; }
+
+/* таблиця адмінки */
+.plain { border-collapse: collapse; width: 100%; background: #fff; }
+.plain th, .plain td { text-align: left; padding: .6rem; border-bottom: 1px solid #eee; }
+
+/* мобільна версія */
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { flex-direction: row; flex-wrap: wrap; align-items: center; padding: .8rem; }
+  .sidebar nav { flex-direction: row; flex-wrap: wrap; }
+  .sidebar-foot { margin: 0 0 0 auto; }
+  .content { padding: 1rem; }
+  .calendar td { height: 64px; }
+  .arrow { font-size: 2rem; }
+  .pi { font-size: 24px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .pi-fill { transition: none; } }

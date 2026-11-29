@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro — Task tracker</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+
+  <header class="site-header">
+    <div class="wrapper clearfix">
+      <p class="brand"><a href="index.html"><img src="img/logo.svg" alt="" width="44" height="44">Task tracker</a></p>
+      <nav class="main-nav" aria-label="Основна навігація">
+        <ul>
+        <li><a href="index.html">Вхід</a></li>
+        <li><a href="calendar.html">Календар</a></li>
+        <li><a href="pomodoro.html" aria-current="page">Pomodoro</a></li>
+        <li><a href="achievements.html">Карта досягнень</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrapper">
+      <section class="card" aria-labelledby="pomo-title">
+        <h2 id="pomo-title">Pomodoro</h2>
+        <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Таймер: залишилось 15 хвилин">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#ffe0e0" stroke-width="10"/>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#2a10b8" stroke-width="10" stroke-linecap="round"
+                  stroke-dasharray="326.7" stroke-dashoffset="82" transform="rotate(-90 60 60)"/>
+          <text x="60" y="68" text-anchor="middle" font-size="22" font-weight="900" fill="#2a10b8">15:00</text>
+        </svg>
+        <p class="timer-buttons">
+          <button class="btn" type="button">Старт</button>
+          <button class="btn btn-ghost" type="button">Пауза</button>
+          <button class="btn btn-ghost" type="button">Скинути</button>
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="set-title">
+        <h2 id="set-title">Налаштування</h2>
+        <form action="pomodoro.html" method="get">
+          <label for="work">Робота, хвилин
+            <input type="number" id="work" name="work" min="1" max="60" value="15">
+          </label>
+          <label for="rest">Відпочинок, хвилин
+            <input type="number" id="rest" name="rest" min="1" max="30" value="5">
+          </label>
+          <label for="sound">Звук наприкінці
+            <select id="sound" name="sound">
+              <option>Дзвіночок</option>
+              <option>Птахи</option>
+              <option>Без звуку</option>
+            </select>
+          </label>
+          <label for="volume">Гучність
+            <input type="range" id="volume" name="volume" min="0" max="100" value="60">
+          </label>
+          <button class="btn" type="submit">Зберегти</button>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="how-title">
+        <h2 id="how-title">Як це працює</h2>
+        <ol class="steps">
+          <li>Обери завдання й запусти таймер.</li>
+          <li>Працюй, поки він не задзвенить.</li>
+          <li>Відпочинь кілька хвилин і повтори.</li>
+        </ol>
+        <p>Докладніше про метод: <a href="https://en.wikipedia.org/wiki/Pomodoro_Technique">Pomodoro Technique</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrapper">
+      <p>Task tracker — навчальний проєкт. Лабораторна робота №2.</p>
+    </div>
+  </footer>
+</body>
+</html>

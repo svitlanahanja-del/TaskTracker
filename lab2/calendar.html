@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Календар — Task tracker</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+
+  <header class="site-header">
+    <div class="wrapper clearfix">
+      <p class="brand"><a href="index.html"><img src="img/logo.svg" alt="" width="44" height="44">Task tracker</a></p>
+      <nav class="main-nav" aria-label="Основна навігація">
+        <ul>
+        <li><a href="index.html">Вхід</a></li>
+        <li><a href="calendar.html" aria-current="page">Календар</a></li>
+        <li><a href="pomodoro.html">Pomodoro</a></li>
+        <li><a href="achievements.html">Карта досягнень</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrapper">
+      <div class="layout clearfix">
+        <section class="content" aria-labelledby="cal-title">
+          <h2 id="cal-title">Мій місяць</h2>
+          <aside class="float-right" aria-label="Порада дня">
+            <strong>Порада дня</strong>
+            <p>Почни з найпростішого завдання — так легше розігнатись!</p>
+          </aside>
+          <p>Натисни на день, щоб побачити завдання. Іконка показує, скільки завдань заплановано і скільки вже виконано.</p>
+
+          <table class="calendar">
+            <caption>Лютий 2027</caption>
+            <thead>
+              <tr><th scope="col">пн</th><th scope="col">вт</th><th scope="col">ср</th><th scope="col">чт</th><th scope="col">пт</th><th scope="col">сб</th><th scope="col">нд</th></tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><span class="day">1</span><img class="cal-icon" src="img/heart-full.svg" alt="2 завдання, усі виконано"></td>
+            <td><span class="day">2</span></td>
+            <td><span class="day">3</span><img class="cal-icon" src="img/check-full.svg" alt="1 завдання, виконано"></td>
+            <td><span class="day">4</span><img class="cal-icon" src="img/heart-half.svg" alt="2 завдання, виконано 1"></td>
+            <td><span class="day">5</span></td>
+            <td><span class="day">6</span><img class="cal-icon" src="img/check-empty.svg" alt="1 завдання, не виконано"></td>
+            <td><span class="day">7</span></td>
+          </tr>
+          <tr>
+            <td><span class="day">8</span><img class="cal-icon" src="img/heart-empty.svg" alt="2 завдання, ще не виконано"></td>
+            <td><span class="day">9</span></td>
+            <td><span class="day">10</span></td>
+            <td><span class="day">11</span><img class="cal-icon" src="img/heart-empty.svg" alt="2 завдання, ще не виконано"></td>
+            <td class="today"><span class="day">12</span></td>
+            <td><span class="day">13</span></td>
+            <td><span class="day">14</span></td>
+          </tr>
+          <tr>
+            <td><span class="day">15</span><img class="cal-icon" src="img/heart-empty.svg" alt="2 завдання, ще не виконано"></td>
+            <td><span class="day">16</span></td>
+            <td><span class="day">17</span></td>
+            <td><span class="day">18</span><img class="cal-icon" src="img/heart-empty.svg" alt="2 завдання, ще не виконано"></td>
+            <td><span class="day">19</span></td>
+            <td><span class="day">20</span></td>
+            <td><span class="day">21</span></td>
+          </tr>
+          <tr>
+            <td><span class="day">22</span><img class="cal-icon" src="img/heart-empty.svg" alt="2 завдання, ще не виконано"></td>
+            <td><span class="day">23</span></td>
+            <td><span class="day">24</span></td>
+            <td><span class="day">25</span><img class="cal-icon" src="img/heart-empty.svg" alt="2 завдання, ще не виконано"></td>
+            <td><span class="day">26</span></td>
+            <td><span class="day">27</span></td>
+            <td><span class="day">28</span></td>
+          </tr>
+          <tr>
+            <td class="other-month"><span class="day">1</span><img class="cal-icon" src="img/heart-empty.svg" alt="2 завдання, ще не виконано"></td>
+            <td class="other-month"><span class="day">2</span></td>
+            <td class="other-month"><span class="day">3</span></td>
+            <td class="other-month"><span class="day">4</span><img class="cal-icon" src="img/heart-empty.svg" alt="2 завдання, ще не виконано"></td>
+            <td class="other-month"><span class="day">5</span></td>
+            <td class="other-month"><span class="day">6</span></td>
+            <td class="other-month"><span class="day">7</span></td>
+          </tr>
+            </tbody>
+          </table>
+
+          <h3>Що означають іконки</h3>
+          <dl class="legend">
+            <dt><img src="img/check-full.svg" alt=""></dt><dd>1 завдання на день.</dd>
+            <dt><img src="img/heart-full.svg" alt=""></dt><dd>2 завдання. Серце зафарбовується в міру виконання.</dd>
+            <dt><img src="img/star.svg" alt=""></dt><dd>5 завдань. Для більшої кількості — інші символи.</dd>
+          </dl>
+
+          <h3>Завдання на <time datetime="2027-02-12">12 лютого</time></h3>
+          <ul class="task-list">
+            <li class="done">Прочитати 10 сторінок</li>
+            <li>Зробити домашнє завдання</li>
+            <li>Прибрати іграшки</li>
+          </ul>
+        </section>
+
+        <aside class="sidebar" aria-labelledby="add-title">
+          <form class="card" action="calendar.html" method="get">
+            <h2 id="add-title">Нове завдання</h2>
+            <fieldset>
+              <legend>Що треба зробити?</legend>
+              <label for="title">Назва
+                <input type="text" id="title" name="title" maxlength="100" required>
+              </label>
+              <label for="date">Дата
+                <input type="date" id="date" name="date" value="2027-02-12">
+              </label>
+              <label for="category">Категорія
+                <select id="category" name="category">
+                  <option value="study">Навчання</option>
+                  <option value="home">Дім</option>
+                  <option value="sport">Спорт</option>
+                  <option value="other">Інше</option>
+                </select>
+              </label>
+              <label for="note">Нотатка
+                <textarea id="note" name="note" placeholder="Необов’язково"></textarea>
+              </label>
+              <label for="remind"><input type="checkbox" id="remind" name="remind">Нагадати мені</label>
+            </fieldset>
+            <button class="btn" type="submit">+ Додати</button>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrapper">
+      <p>Task tracker — навчальний проєкт. Лабораторна робота №2.</p>
+    </div>
+  </footer>
+  <a class="float-fixed" href="#top" aria-label="Повернутись нагору">↑ Нагору</a>
+</body>
+</html>
