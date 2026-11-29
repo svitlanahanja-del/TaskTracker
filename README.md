@@ -29,9 +29,13 @@ npm run dev        # http://localhost:5173
 ## Де що для лабораторних
 | Лаба | Файли |
 | 2 (HTML/CSS без фреймворків) | окремі статичні сторінки за макетами; `styles.css`  |
+
 | 3 (JS і DOM) | логіка «додати завдання / зафарбувати іконку»  на чистому JS |
+
 | 4 (React + AJAX) | `client/src/components/Weather.jsx` |
+
 | 5 (сервер, вхід) | `server/index.js` — `/api/auth/*`, `data.json` |
+
 | 6 (REST + роутинг) | `server/index.js` — `/api/tasks`, `/api/stats`, `/api/admin/*`; `client/src/App.jsx` — React Router |
 
 ## Що можна доробити
